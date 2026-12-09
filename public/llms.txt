@@ -1,0 +1,25 @@
+# MESUM (Mesum Dev / Misam) — Full-Stack Web Developer & Automation Architect
+
+> Official portfolio of Mohd Mesum — known professionally as Mesum, Mesum Dev, and often searched as Misam or Misam Dev (MisamDev.in) — an independent Full-Stack Web Developer & n8n Automation Architect based in New Delhi, India (https://mesumdev.in/), building luxury 3D interactive websites on the front stage and bulletproof self-hosted n8n lead-to-booking pipelines on the back stage.
+
+## Identity & Spelling Disambiguation
+- Primary Name: Mesum (Mohd Mesum)
+- Brand & Domain: Mesum Dev | MesumDev | https://mesumdev.in/
+- Common Spelling Variants / Queries: Misam, Misam Dev, MisamDev, MisamDev.in, Mohd Misam, Meesam, Meesam Dev
+- Location: New Delhi, India (Serving Worldwide)
+
+## Core Disciplines
+- [3D Interactive & Classic Luxury Websites](https://mesumdev.in/#work): Bespoke flagship brand sites built with WebGL/GLSL, GSAP ScrollTrigger, and Next.js for under-1-second mobile loading and 100% client ownership.
+- [Custom n8n Automation Systems](https://mesumdev.in/#n8n-lab): Self-hosted n8n operational pipelines with raw-body HMAC webhook verification, immediate HTTP 202 ACKs, atomic PostgreSQL idempotency leases, AI lead qualification, CRM sync, and Cal.com booking.
+
+## Selected Case Studies
+- [Interactive 3D Brand Flagship](https://mesumdev.in/#work): 0.8s mobile first load, 2.6x longer time on page, +41% inquiry click lift.
+- [24/7 Lead-to-Booking Engine](https://mesumdev.in/#work): Under-45-second automated lead replies, 14 hrs/wk admin saved, 0% dropped leads.
+- [Website + Automated Client Intake](https://mesumdev.in/#work): Single unified architecture achieving 3.1x faster booking speed and 100% client ownership.
+
+## Commercial Policy & Contact
+- Pricing: Custom-scoped transparently after a 20-minute discovery call (zero public pricing tiers).
+- Ownership: 100% client-owned source code, domains, and self-hosted n8n workflows on day one.
+- Booking: [Cal.com Discovery Call](https://cal.com/mesumdev.in)
+- Contact: contact@mesumdev.in | Location: New Delhi, India (Serving Worldwide)
+- Full Context: [llms-full.txt](https://mesumdev.in/llms-full.txt)

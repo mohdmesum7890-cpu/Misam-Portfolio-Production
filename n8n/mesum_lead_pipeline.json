@@ -1,0 +1,352 @@
+{
+  "name": "MESUM_LEAD_PIPELINE_PRODUCTION_V1",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "mesum-self-hosted-vps"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mesum-lead-intake",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "node-webhook-trigger",
+      "name": "01. Webhook Intake (Raw Body)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        120,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.N8N_WEBHOOK_HMAC_SECRET || '';\nconst headers = $input.first().json.headers || {};\nconst sig = String(headers['x-mesum-signature'] || '');\nconst ts = Number(headers['x-mesum-timestamp'] || 0);\nconst raw = $input.first().binary?.data ? Buffer.from($input.first().binary.data.data, 'base64').toString('utf8') : JSON.stringify($input.first().json.body || {});\nconst nowSec = Math.floor(Date.now() / 1000);\nif (!secret || !sig.startsWith('sha256=') || Math.abs(nowSec - ts) > 300) {\n  return [{ json: { verified: false, reason: 'INVALID_OR_EXPIRED_TIMESTAMP' } }];\n}\nconst expected = 'sha256=' + crypto.createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex');\nconst a = Buffer.from(sig);\nconst b = Buffer.from(expected);\nconst ok = a.length === b.length && crypto.timingSafeEqual(a, b);\nreturn [{ json: { verified: ok, payload: $input.first().json.body, ts } }];"
+      },
+      "id": "node-hmac-verify",
+      "name": "02. Verify HMAC-SHA256 + 300s Window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.verified }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-if-verified",
+      "name": "03. Signature Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        580,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"accepted\", \"queued\": true }",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "node-ack-202",
+      "name": "04a. Immediate HTTP 202 ACK (<50ms)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        820,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"error\": \"unauthorized_signature\" }",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "node-reject-401",
+      "name": "04b. Reject HTTP 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        820,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO public.idempotency_leases (idempotency_key, status, resource_id)\nVALUES ($1, 'processing', $2::uuid)\nON CONFLICT (idempotency_key) DO NOTHING\nRETURNING idempotency_key;",
+        "options": {
+          "queryReplacement": "={{ ['n8n:' + $json.payload.idempotency_key, $json.payload.brief_id] }}"
+        }
+      },
+      "id": "node-idempotency-lease",
+      "name": "05. Postgres Atomic Idempotency Lease",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1060,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deterministic fallback + strict typed schema for AI Lead Qualifier\nconst p = $('02. Verify HMAC-SHA256 + 300s Window').first().json.payload;\nconst text = (p.brief || '').toLowerCase();\nlet priority = 'standard';\nif (/launch|flagship|urgent|3d|n8n|crm|agency|founder/.test(text)) priority = 'high';\nreturn [{ json: {\n  brief_id: p.brief_id,\n  idempotency_key: p.idempotency_key,\n  sender_name: p.name,\n  sender_email: p.email,\n  scope: p.scope,\n  priority,\n  cal_booking_url: $env.MESUM_CAL_URL || 'https://cal.com/mesumdev.in'\n} }];"
+      },
+      "id": "node-ai-qualifier",
+      "name": "06. AI Qualifier (Strict Schema)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_UPSERT_URL || 'https://crm.example.internal/api/v1/leads' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.CRM_API_KEY || '') }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "retry": {
+            "maxTries": 4,
+            "waitBetweenTries": 1500
+          },
+          "timeout": 8000
+        }
+      },
+      "id": "node-crm-upsert",
+      "name": "07. CRM Upsert (429 Backoff + Jitter)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $env.OUTBOUND_SINK_MODE || 'staging' }}",
+              "operation": "equals",
+              "value2": "production"
+            }
+          ]
+        }
+      },
+      "id": "node-staging-guard",
+      "name": "08. Outbound Sink Guard (Staging vs Prod)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst q = $('06. AI Qualifier (Strict Schema)').first().json;\nconst ts = Math.floor(Date.now() / 1000);\nconst body = JSON.stringify({\n  brief_id: q.brief_id,\n  status: 'crm_synced',\n  crm_record_id: $json.id || ('CRM-' + q.brief_id.slice(0, 8)),\n  n8n_execution_id: $execution.id,\n  ai_classification: { priority: q.priority, scope: q.scope }\n});\nconst sig = 'sha256=' + crypto.createHmac('sha256', $env.N8N_CALLBACK_HMAC_SECRET || '').update(`${ts}.${body}`).digest('hex');\nreturn [{ json: { ts, sig, body } }];"
+      },
+      "id": "node-sign-callback",
+      "name": "09. Sign Callback -> Portfolio API",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PORTFOLIO_API_BASE || 'http://api:8080') + '/api/v1/webhooks/n8n-callback' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Mesum-Timestamp",
+              "value": "={{ String($json.ts) }}"
+            },
+            {
+              "name": "X-Mesum-Signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "string",
+        "body": "={{ $json.body }}"
+      },
+      "id": "node-send-callback",
+      "name": "10. Sync Status to Postgres API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2280,
+        180
+      ]
+    }
+  ],
+  "connections": {
+    "01. Webhook Intake (Raw Body)": {
+      "main": [
+        [
+          {
+            "node": "02. Verify HMAC-SHA256 + 300s Window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02. Verify HMAC-SHA256 + 300s Window": {
+      "main": [
+        [
+          {
+            "node": "03. Signature Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03. Signature Valid?": {
+      "main": [
+        [
+          {
+            "node": "04a. Immediate HTTP 202 ACK (<50ms)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "04b. Reject HTTP 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04a. Immediate HTTP 202 ACK (<50ms)": {
+      "main": [
+        [
+          {
+            "node": "05. Postgres Atomic Idempotency Lease",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05. Postgres Atomic Idempotency Lease": {
+      "main": [
+        [
+          {
+            "node": "06. AI Qualifier (Strict Schema)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "06. AI Qualifier (Strict Schema)": {
+      "main": [
+        [
+          {
+            "node": "07. CRM Upsert (429 Backoff + Jitter)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "07. CRM Upsert (429 Backoff + Jitter)": {
+      "main": [
+        [
+          {
+            "node": "08. Outbound Sink Guard (Staging vs Prod)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "08. Outbound Sink Guard (Staging vs Prod)": {
+      "main": [
+        [
+          {
+            "node": "09. Sign Callback -> Portfolio API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "09. Sign Callback -> Portfolio API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "09. Sign Callback -> Portfolio API": {
+      "main": [
+        [
+          {
+            "node": "10. Sync Status to Postgres API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

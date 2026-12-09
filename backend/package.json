@@ -1,0 +1,17 @@
+{
+  "name": "mesum-portfolio-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardened zero-bloat Node.js API for MESUM Full-Stack & n8n Portfolio",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test:security": "node ../tests/adversarial_security_suite.mjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "optionalDependencies": {
+    "pg": "^8.13.1"
+  }
+}

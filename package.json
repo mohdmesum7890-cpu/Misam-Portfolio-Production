@@ -1,0 +1,22 @@
+{
+  "name": "mesum-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardened Vercel Production Deployment for MESUM Portfolio",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/assets/app.css --minify",
+    "test": "node tests/vercel_serverless_suite.mjs && node tests/adversarial_security_suite.mjs",
+    "test:security": "node tests/adversarial_security_suite.mjs",
+    "test:serverless": "node tests/vercel_serverless_suite.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

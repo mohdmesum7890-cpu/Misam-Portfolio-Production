@@ -1,0 +1,460 @@
+{
+  "schema": "forge-v29.3-execution-receipt",
+  "timestamp_utc": "2026-12-09T11:27:06.621Z",
+  "mode": "Audit-and-Harden (REPAIR)",
+  "tier": "E2",
+  "impact_class": "K2",
+  "category": "V01 + V05/V10",
+  "deployment_id": "dpl_AiGLjFMrLJwyuRRPuGPZyDnPhiz5",
+  "production_urls": {
+    "canonical": "https://mesumdev.in/",
+    "www_redirect": "https://www.mesumdev.in/ -> 308 https://mesumdev.in/",
+    "privacy": "https://mesumdev.in/privacy",
+    "terms": "https://mesumdev.in/terms",
+    "vercel_app_noindex": "https://mesum-portfolio-production.vercel.app/ (X-Robots-Tag: noindex, nofollow)"
+  },
+  "files_count": 63,
+  "files": [
+    {
+      "path": ".env.local",
+      "bytes": 1340,
+      "lines": 3,
+      "sha256": "99cce2a7bceb69445ab274f3cbe184cc8f37812e6643590e1df74f4fa789dd4d",
+      "hasBom": false
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 34,
+      "lines": 5,
+      "sha256": "c4af439704106b106d68436dc1f76aa17c06f2aeecb59bb4ebe5b3e9f280d392",
+      "hasBom": false
+    },
+    {
+      "path": "api\\v1\\admin\\briefs.mjs",
+      "bytes": 2408,
+      "lines": 60,
+      "sha256": "a4272b8b692668f4f2a5a41667fc2fa712e0e24527adf4ae8cae252349a71660",
+      "hasBom": false
+    },
+    {
+      "path": "api\\v1\\briefs.mjs",
+      "bytes": 5925,
+      "lines": 170,
+      "sha256": "2762c97f8f7670fa4ebd177eecb2e0e73bb902fef6260e72ea4872223df40818",
+      "hasBom": false
+    },
+    {
+      "path": "api\\v1\\challenge.mjs",
+      "bytes": 1626,
+      "lines": 44,
+      "sha256": "a94d330c699cc49802540c828ccaa901a0a604944b4fbae561b8755af1b791c2",
+      "hasBom": false
+    },
+    {
+      "path": "api\\v1\\health.mjs",
+      "bytes": 1152,
+      "lines": 35,
+      "sha256": "c7dd170be5106416250a4aae33958f44f32e8fb9697d8acc485e0fd640009717",
+      "hasBom": false
+    },
+    {
+      "path": "api\\v1\\telemetry.mjs",
+      "bytes": 2252,
+      "lines": 67,
+      "sha256": "b95c514ad0db3eaf18f7e2f0c1b07a21c098b057906d3bfd2672b2f1df6acaac",
+      "hasBom": false
+    },
+    {
+      "path": "api\\v1\\webhooks\\n8n-callback.mjs",
+      "bytes": 3689,
+      "lines": 116,
+      "sha256": "d3554a8ccf3c78a80fa580eb9c2b47e401572908bd8c5d367e27731a39deeb25",
+      "hasBom": false
+    },
+    {
+      "path": "artifacts\\EXECUTION_RECEIPT.json",
+      "bytes": 13684,
+      "lines": 478,
+      "sha256": "3c68fc6f43de8dae9fd58c761f00bf3b9cf0685fa84ddab0d3724e21e8e7bdd2",
+      "hasBom": false
+    },
+    {
+      "path": "artifacts\\qa-1440.png",
+      "bytes": 1074456,
+      "lines": 4267,
+      "sha256": "66a7f91478e569ac4d885cb7a73ad78f847eafcee0bb483621523344fbda8a56",
+      "hasBom": false
+    },
+    {
+      "path": "artifacts\\qa-320.png",
+      "bytes": 201093,
+      "lines": 813,
+      "sha256": "7fc2d5e67ecb2688e42f804f091960a8153f8226124328567684205b5714d464",
+      "hasBom": false
+    },
+    {
+      "path": "artifacts\\qa-768.png",
+      "bytes": 572576,
+      "lines": 2244,
+      "sha256": "121ec0a15a178d381b4cc408135cf2e01ea0b9d9d18311993a44236b0ab99e40",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\package.json",
+      "bytes": 411,
+      "lines": 18,
+      "sha256": "ed6b9d08c7e3c0e8042fe0224e3aefb0912ffcc7891b8b83e2109c38a7f2a220",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\config.mjs",
+      "bytes": 1530,
+      "lines": 36,
+      "sha256": "0953fc8685eb24d664b5c44734429c2d9f23c7e3ac08f1fadd1d43f7cec43c7e",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\db\\adapter.mjs",
+      "bytes": 10671,
+      "lines": 279,
+      "sha256": "00c856a80349af05e459e81c566a15f5e1b8309276950e16699eb1d96fdd7e9b",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\security\\crypto.mjs",
+      "bytes": 3255,
+      "lines": 88,
+      "sha256": "36a6e5267ef0c4b5d4e6ef3749fb5d9edf9ff7bbc29019d1aeeab6d9ceae4504",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\security\\headers.mjs",
+      "bytes": 2510,
+      "lines": 57,
+      "sha256": "e7354ae5475213ab5b13a69b3c3115b9e53cfe3e673e8281e072c6ae006767ea",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\security\\rateLimit.mjs",
+      "bytes": 1480,
+      "lines": 46,
+      "sha256": "48b18cdf5aa8cf4baa63387108c2db560564095b12bc09777a39fcc0fdb83aec",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\security\\requestHelper.mjs",
+      "bytes": 1709,
+      "lines": 54,
+      "sha256": "29a0f5a334113814843b9087e6e94aec8da11ae5efa3be8c23b184fd7e0a87d0",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\security\\validator.mjs",
+      "bytes": 7487,
+      "lines": 202,
+      "sha256": "bf1310462dceafc8f7cc5c916fdd98d83335cab7d9030ef03f313a856f20217e",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\server.mjs",
+      "bytes": 14884,
+      "lines": 369,
+      "sha256": "e7fc7999f9ee202353374a70ee3efb085079943efbf38bd84b0505a5480fc9e2",
+      "hasBom": false
+    },
+    {
+      "path": "backend\\src\\services\\n8nDispatcher.mjs",
+      "bytes": 2164,
+      "lines": 68,
+      "sha256": "c1e9a3e5281f9a7874b27f5a97d208294ef169673f764d40ddce77090b3e7251",
+      "hasBom": false
+    },
+    {
+      "path": "database\\migrations\\001_core_schema_and_rls.sql",
+      "bytes": 13481,
+      "lines": 307,
+      "sha256": "cc8cf2f41c1fe97c842cff15b492018b33d83aacfc133cb2c9f025d4a66bcf1c",
+      "hasBom": false
+    },
+    {
+      "path": "database\\migrations\\002_rls_verification_tests.sql",
+      "bytes": 1602,
+      "lines": 45,
+      "sha256": "625588edcd502225c1c051a0ed4cfa5d474db24a45da9f8aac39d654fe3531cb",
+      "hasBom": false
+    },
+    {
+      "path": "FORGE_RUN_STATE.md",
+      "bytes": 3558,
+      "lines": 31,
+      "sha256": "826bcb4201cfea3797586d42ae6be8fac07ae1c8675fd9ffc1323224e396e346",
+      "hasBom": false
+    },
+    {
+      "path": "infra\\.env.example",
+      "bytes": 1346,
+      "lines": 35,
+      "sha256": "34ce794ff42a0bcf45c88f09edd1930ce2f45e3a00a4ad78187c9e98f3eafaa9",
+      "hasBom": false
+    },
+    {
+      "path": "infra\\docker-compose.yml",
+      "bytes": 2027,
+      "lines": 78,
+      "sha256": "4e684dee2d3814695a4b98bc86f86d85d76ac04edefdd4cacdf333d0e1357f8b",
+      "hasBom": false
+    },
+    {
+      "path": "infra\\Dockerfile",
+      "bytes": 981,
+      "lines": 33,
+      "sha256": "b0e41bb683d8c3ae881e8cc93127c413c00e2b144dda423864a878341cc26edc",
+      "hasBom": false
+    },
+    {
+      "path": "infra\\nginx.conf",
+      "bytes": 3932,
+      "lines": 89,
+      "sha256": "acbb6b639172a59b4d4fc7efcf77b10f9b96567bce8fc570b63fbd940b76b714",
+      "hasBom": false
+    },
+    {
+      "path": "n8n\\mesum_lead_pipeline.json",
+      "bytes": 10276,
+      "lines": 353,
+      "sha256": "1f4be8701ea5d9c039d9e0287dea85c2d017e743d01b3c8f4e159cd693cbe7b2",
+      "hasBom": false
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 39305,
+      "lines": 1154,
+      "sha256": "a1ab63aad22ca51def1e9e67afc3b6d0aade605f5af6d81062f726a05d0ba41d",
+      "hasBom": false
+    },
+    {
+      "path": "package.json",
+      "bytes": 648,
+      "lines": 23,
+      "sha256": "22306775bccc4f3a8953cadd748ce0acab60f10076eabb8c51b78891f8e78431",
+      "hasBom": false
+    },
+    {
+      "path": "public\\.well-known\\security.txt",
+      "bytes": 191,
+      "lines": 6,
+      "sha256": "10a48c3ed18d720369be338df83fc2922794cbf60d07bf5698729eb0709db7ef",
+      "hasBom": false
+    },
+    {
+      "path": "public\\404.html",
+      "bytes": 2354,
+      "lines": 35,
+      "sha256": "6af7ba7872a1a50bdb651b4b9b8c84458b4810d48321ba8f465b863aba58df75",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\app.css",
+      "bytes": 21319,
+      "lines": 1,
+      "sha256": "27dcc9fcbafb1b0b2edbbf1ec836b97cccdef05d1ee4ac9a7ab6c47dbd0e3587",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\app.js",
+      "bytes": 57889,
+      "lines": 1400,
+      "sha256": "0e630ad7087863939be00b9da8bb92361002b0cfcdce4dfd6c9773de4426e0b0",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\apple-touch-icon.png",
+      "bytes": 11573,
+      "lines": 47,
+      "sha256": "3eadb79da4994dfd09637aa6edd3bb53b25c48555f60f60b19f128a42f586e27",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\icon-192.png",
+      "bytes": 12691,
+      "lines": 75,
+      "sha256": "aabf6528fb680697cf61bf089c6ed180abd6bfb2c6ea8441f0502830c84cf6ff",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\icon-512.png",
+      "bytes": 60243,
+      "lines": 237,
+      "sha256": "22aedd4d403f4fc6b6a3ac11280749fa2be4f51f6ab375c0976a26ed4441816f",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\og-banner.jpg",
+      "bytes": 92703,
+      "lines": 326,
+      "sha256": "34d65520216a3c0545358df9af6a9b6867cb11b06f8ce98f8db7c201f3e01012",
+      "hasBom": false
+    },
+    {
+      "path": "public\\assets\\subpage.js",
+      "bytes": 540,
+      "lines": 17,
+      "sha256": "427809b2fe8f27788dad638fe9f1b41e3f547abd2869c1807cf1f37c7bd1796f",
+      "hasBom": false
+    },
+    {
+      "path": "public\\e4f8c2a19d7b4056a3e1c9d2f0b78a41.txt",
+      "bytes": 32,
+      "lines": 1,
+      "sha256": "0adfc4884fadff8c4301c465eff3ae50c0f49324343d79b3fa94911f519082b7",
+      "hasBom": false
+    },
+    {
+      "path": "public\\favicon.ico",
+      "bytes": 3478,
+      "lines": 22,
+      "sha256": "bb0cbc65baaace101b66911ef78090487267ff5daa8d6cef010513954233f98e",
+      "hasBom": false
+    },
+    {
+      "path": "public\\index.html",
+      "bytes": 100851,
+      "lines": 1994,
+      "sha256": "24449a6b4ab4c4ef5f5404f1a8fe41e8e1f3000f6a7ff4a4cb5593b96a5f59b1",
+      "hasBom": false
+    },
+    {
+      "path": "public\\llms-full.txt",
+      "bytes": 2879,
+      "lines": 31,
+      "sha256": "0c3fcbf8691a3137b2f00d45cea6316f2cd7f87f4b3d53c2ebcbc252701df753",
+      "hasBom": false
+    },
+    {
+      "path": "public\\llms.txt",
+      "bytes": 2170,
+      "lines": 26,
+      "sha256": "b55089bf83658923fb7a7f865336acb136d03983b6114e1fd95dfe920b93901c",
+      "hasBom": false
+    },
+    {
+      "path": "public\\privacy.html",
+      "bytes": 4565,
+      "lines": 65,
+      "sha256": "e975b22ab2096fe312c2024b37291d53d07e0939a0694ffe5d492917206825b4",
+      "hasBom": false
+    },
+    {
+      "path": "public\\robots.txt",
+      "bytes": 746,
+      "lines": 55,
+      "sha256": "c6d8024a77ec01c1d8a80adaf5f1f34b6ae0741c83cc5dbb1cf9bd79e1810909",
+      "hasBom": false
+    },
+    {
+      "path": "public\\site.webmanifest",
+      "bytes": 577,
+      "lines": 22,
+      "sha256": "788bdd008711b62254e3ee500dff6230cbe91bafee883330ec28bd15c6b707b1",
+      "hasBom": false
+    },
+    {
+      "path": "public\\sitemap.xml",
+      "bytes": 867,
+      "lines": 27,
+      "sha256": "f946846436155e6ab83ce0b942263fb1a6d0c14b1ab1438e39873ad8f634e81c",
+      "hasBom": false
+    },
+    {
+      "path": "public\\terms.html",
+      "bytes": 4324,
+      "lines": 65,
+      "sha256": "9c339692a1d0e6657edc69d955b3c5dd1bf4f90cf1ab76751486ecd40709687f",
+      "hasBom": false
+    },
+    {
+      "path": "README_ARCHITECTURE_AND_DEPLOY.md",
+      "bytes": 4237,
+      "lines": 46,
+      "sha256": "a60a02c8ac3304d3f4b165d3e9f584c20b3cca8516192bc55b4d3f95263716ae",
+      "hasBom": false
+    },
+    {
+      "path": "scripts\\generate_secrets.mjs",
+      "bytes": 406,
+      "lines": 12,
+      "sha256": "77fddd62377ec07cb8e4d95d1a4b3e51cfa0021b7dd717b8b2a973d0d0819387",
+      "hasBom": false
+    },
+    {
+      "path": "scripts\\indexnow_ping.mjs",
+      "bytes": 1135,
+      "lines": 41,
+      "sha256": "8294084c4bec43bbd1f0119e5cd25d19b31eb3a8734879448e328824516d7463",
+      "hasBom": false
+    },
+    {
+      "path": "scripts\\inspect_html.mjs",
+      "bytes": 493,
+      "lines": 16,
+      "sha256": "7d889676b4d3c4c4e68f15b84fbc7bfa1e60816a06bd377605357bffe7c368a3",
+      "hasBom": false
+    },
+    {
+      "path": "scripts\\retry_dlq.mjs",
+      "bytes": 3336,
+      "lines": 93,
+      "sha256": "dfa20382604813688fc615d89a75cc707305e6057cdfb9b13796886115f1bb66",
+      "hasBom": false
+    },
+    {
+      "path": "scripts\\set_vercel_env.mjs",
+      "bytes": 1448,
+      "lines": 37,
+      "sha256": "47f4f7c1b6453fa380c38a2bde768db6cdfdb9add31b75f73992f125d909717a",
+      "hasBom": false
+    },
+    {
+      "path": "scripts\\verify_breakpoints.mjs",
+      "bytes": 16191,
+      "lines": 423,
+      "sha256": "9c56c55ac74810d67af05c2038b1b0e83f2cad55fa8a46c927085003db351761",
+      "hasBom": false
+    },
+    {
+      "path": "src\\input.css",
+      "bytes": 62,
+      "lines": 4,
+      "sha256": "7a8b07838661bed82405f51991a10179ba7782d7c2acaff54777b49f020bae77",
+      "hasBom": false
+    },
+    {
+      "path": "tailwind.config.js",
+      "bytes": 1005,
+      "lines": 36,
+      "sha256": "ed8680539b1900d8f71cc641577ac0d05ad91e7cb77ca86c14c0346e106b553d",
+      "hasBom": false
+    },
+    {
+      "path": "tests\\adversarial_security_suite.mjs",
+      "bytes": 14725,
+      "lines": 331,
+      "sha256": "0cb14eec4b15df283b4c63d701c211f4ea386bcc8abcd13e3c4ee157ae4d4fed",
+      "hasBom": false
+    },
+    {
+      "path": "tests\\vercel_serverless_suite.mjs",
+      "bytes": 8196,
+      "lines": 216,
+      "sha256": "86dc37bec970e91596b2e6d0b7518d3f49e80c357806ef79250a03a0c9e67bd1",
+      "hasBom": false
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 2940,
+      "lines": 109,
+      "sha256": "3ca5bc158a2965e2d54c5c0182cc2f2d0dee682d8c2256748775dfb03b68adcc",
+      "hasBom": false
+    }
+  ]
+}

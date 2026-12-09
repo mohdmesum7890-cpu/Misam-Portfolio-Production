@@ -1,0 +1,21 @@
+{
+  "name": "Mesum Dev (mesumdev.in) — Full-Stack Web Developer & Automation Architect",
+  "short_name": "Mesum Dev",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0E",
+  "theme_color": "#1B3BF5",
+  "description": "Mohd Mesum (Mesum / Misam) — Luxury 3D interactive websites & custom self-hosted n8n automation systems.",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
